@@ -9,7 +9,7 @@ def test_upload_txt():
         files={"document": ("notes.txt", b"hello", "text/plain")},
     )
     assert response.status_code == 201
-    assert response.json() == {"name": "notes.txt", "characters": 5}
+    assert response.json() == {"name": "notes.txt", "characters": 5, "chunks": 1}
 
 def test_upload_pdf_is_invalid():
     response = client.post(

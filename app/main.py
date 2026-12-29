@@ -1,5 +1,6 @@
 from fastapi import FastAPI, UploadFile, HTTPException, status
 from pathlib import Path
+from app.chunking import chunk_text
 
 app = FastAPI(title="DocQA")
 
@@ -31,5 +32,7 @@ async def upload_document(document: UploadFile):
     
     if not text.strip():
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "File is empty")
-        
-    return {"name": document.filename, "characters": len(text)}
+
+    chunks = chunk_text(text)
+
+    return {"name": document.filename, "characters": len(text), "chunks" : len(chunks)}
