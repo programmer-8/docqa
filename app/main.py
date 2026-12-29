@@ -15,7 +15,7 @@ async def upload_document(document: UploadFile):
     if extension != '.txt':
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Invlaid File Uploaded."
+            detail="Invalid File Uploaded."
         )
     
     raw_bytes = await document.read(MAX_BYTES + 1)
