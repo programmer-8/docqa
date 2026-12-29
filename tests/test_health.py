@@ -4,6 +4,8 @@ from app.main import app
 
 client = TestClient(app)
 
+# python -m pytest -v // test command
+
 
 def test_health():
     response = client.get("/health")
